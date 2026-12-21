@@ -1,8 +1,12 @@
 # Build outputs
 /install/
 
-# CMake aggregator build tree
+# Build tree (Visual Studio solution outputs)
 /build/
+
+# Visual Studio intermediate folders next to the project files in vs/
+/vs/*.dir/
+/vs/Win32/
 
 toolsrc/MetahookInstaller/MetahookInstallerAvalonia/bin
 toolsrc/MetahookInstaller/MetahookInstallerAvalonia/obj

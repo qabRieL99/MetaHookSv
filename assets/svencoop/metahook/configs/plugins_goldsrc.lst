@@ -1,12 +1,2 @@
-StandaloneView.dll
 VGUI2Extension.dll
 CaptionMod.dll
-Renderer.dll
-BulletPhysics.dll
-StudioEvents.dll
-PrecacheManager.dll
-ThreadGuard.dll
-HeapPatch.dll
-ResourceReplacer.dll
-InterpFix.dll
-CDAudioFix.dll

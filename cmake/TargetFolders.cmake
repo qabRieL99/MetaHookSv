@@ -10,13 +10,13 @@
 # source directory it added below itself. SUBDIRECTORIES is used instead of a
 # filesystem walk: only directories actually configured by the component are
 # visited, so an add_subdirectory() that a component skipped (for example the
-# shared "if(NOT TARGET glfw)" guard) never appears.
+# shared "if(NOT TARGET ...)" guard) never appears.
 #
 # Directories outside the component's source tree are ignored. Vendored
-# dependencies (GLEW, Bullet3, FreeImage, GLFW, libxml2, curl, ...) are added
-# from the repository-level thirdparty/ tree, so their targets keep the FOLDER
-# their component assigned them. IS_PREFIX compares path components, so a
-# sibling directory such as "RendererExtra" never matches "Renderer".
+# dependencies (Capstone, Detours, SDL, ...) are added from a component's own
+# thirdparty/ tree, so their targets keep the FOLDER their component assigned
+# them. IS_PREFIX compares path components, so a sibling directory such as
+# "CaptionModExtra" never matches "CaptionMod".
 function(metahooksv_collect_component_targets _component_root _out_var)
     set(_pending "${_component_root}")
     set(_targets "")
@@ -44,7 +44,7 @@ endfunction()
 # Give a component's targets its IDE filter. An existing FOLDER wins: the
 # component already knows where its vendored libraries and the shared
 # FormatValidation targets belong. The one exception is the group root itself:
-# BulletPhysics sets FOLDER "MetaHookPlugins" in its own CMakeLists, and in the
+# a component may set FOLDER "MetaHookPlugins" in its own CMakeLists, and in the
 # aggregate that must become "MetaHookPlugins/<component>" instead of staying
 # flat at the root.
 function(metahooksv_assign_component_folders _targets _group_folder _component_folder)

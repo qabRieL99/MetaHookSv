@@ -25,28 +25,8 @@ jobs:
           git submodule update --init -- \
             thirdparty/FormatValidation \
             MetaHook \
-            Plugins/BetterSpray \
-            Plugins/BulletPhysics \
             Plugins/CaptionMod \
-            Plugins/CDAudioFix \
-            Plugins/HeapPatch \
-            Plugins/InterpFix \
-            Plugins/PrecacheManager \
-            Plugins/Renderer \
-            Plugins/ResourceReplacer \
-            Plugins/SCCameraFix \
-            Plugins/SCModelDownloader \
-            Plugins/StandaloneView \
-            Plugins/SteamScreenshots \
-            Plugins/StudioEvents \
-            Plugins/SvenSoundcacheControl \
-            Plugins/ThreadGuard \
-            Plugins/VGUI2Extension \
-            PluginLibs/SteamAPIBridge \
-            PluginLibs/UtilAssetsIntegrity \
-            PluginLibs/UtilHTTPClient_SteamAPI \
-            PluginLibs/UtilHTTPClient_libcurl \
-            PluginLibs/UtilThreadTask
+            Plugins/VGUI2Extension
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

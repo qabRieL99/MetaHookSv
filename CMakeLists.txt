@@ -4,15 +4,13 @@
 # its own git submodule and is a self-contained CMake project:
 #
 #   MetaHook/          core launcher / SDK host
-#   Plugins/*          game plugins
-#   PluginLibs/*       shared plugin libraries
-#   toolsrc/*          standalone tools (CMake-based ones only)
+#   Plugins/CaptionMod, Plugins/VGUI2Extension
 #
 # Every enabled component is added to this single CMake tree with
 # add_subdirectory(), so one configure produces one solution holding the real
 # component targets. Components therefore stay includable as subprojects:
-#   - shared vendor targets (libglew_static, FreeImage) are added only when no
-#     sibling component has added them yet (`if(NOT TARGET ...)`);
+#   - shared vendor targets are added only when no sibling component has
+#     added them yet (`if(NOT TARGET ...)`);
 #   - imported targets stay directory-scoped (no GLOBAL);
 #   - per-component trees such as the synchronized gamedata are anchored to
 #     PROJECT_BINARY_DIR, not CMAKE_BINARY_DIR;
@@ -98,10 +96,6 @@ endif()
 # option are ON.
 option(METAHOOKSV_BUILD_METAHOOK "Build the MetaHook core component" ON)
 option(METAHOOKSV_BUILD_PLUGINS "Build the Plugins/* components" ON)
-option(METAHOOKSV_BUILD_PLUGINLIBS "Build the PluginLibs/* components" ON)
-option(METAHOOKSV_BUILD_TOOLSRC "Build the CMake-based toolsrc/* components" ON)
-
-include(cmake/LaunchGame.cmake)
 
 # The compiler-free format entry point uses the same component registry.
 
@@ -147,46 +141,6 @@ function(metahooksv_dependency_path dep_var out_var)
         set(_path "${FORMAT_VALIDATION_SOURCE_PATH}")
     elseif(dep_var STREQUAL "METAHOOK_SOURCE_PATH")
         set(_path "${CMAKE_CURRENT_SOURCE_DIR}/MetaHook")
-    elseif(dep_var STREQUAL "VGUI2EXTENSION_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/Plugins/VGUI2Extension")
-    elseif(dep_var STREQUAL "UTILTHREADTASK_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/PluginLibs/UtilThreadTask")
-    elseif(dep_var STREQUAL "UTILHTTPCLIENT_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/PluginLibs/UtilHTTPClient_libcurl")
-    elseif(dep_var STREQUAL "SCOPEEXIT_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/ScopeExit")
-    elseif(dep_var STREQUAL "FREEIMAGE_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/FreeImage")
-    elseif(dep_var STREQUAL "MILE_FFMPEG_ROOT")
-        include("${CMAKE_CURRENT_SOURCE_DIR}/Plugins/Renderer/cmake/MileFFmpeg.cmake")
-        renderer_prepare_mile_ffmpeg(_path)
-    elseif(dep_var STREQUAL "LIBXML2_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/libxml2")
-    elseif(dep_var STREQUAL "GLEW_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glew")
-    elseif(dep_var STREQUAL "STEAMAPIBRIDGE_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/PluginLibs/SteamAPIBridge")
-    elseif(dep_var STREQUAL "STEAMSDK_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/SteamSDK")
-    elseif(dep_var STREQUAL "TINYOBJLOADER_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/tinyobjloader")
-    elseif(dep_var STREQUAL "BULLET3_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/bullet3")
-    elseif(dep_var STREQUAL "CURL_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/curl")
-    elseif(dep_var STREQUAL "RAPIDJSON_SOURCE_PATH")
-        # Reuse MetaHook's own rapidjson submodule (same pin) instead of a
-        # second copy under the aggregator's thirdparty/.
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/MetaHook/thirdparty/rapidjson")
-    elseif(dep_var STREQUAL "UTILASSETSINTEGRITY_SOURCE_PATH")
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/PluginLibs/UtilAssetsIntegrity")
-    elseif(dep_var STREQUAL "GLFW_SOURCE_PATH")
-        # Test-only dependency shared by the Renderer and SteamScreenshots tests.
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/thirdparty/glfw")
-    elseif(dep_var STREQUAL "CHOCOBO1HASH_SOURCE_PATH")
-        # Reuse MetaHook's own Chocobo1Hash submodule instead of keeping a
-        # second copy under the aggregator's thirdparty/.
-        set(_path "${CMAKE_CURRENT_SOURCE_DIR}/MetaHook/thirdparty/Chocobo1Hash")
     elseif(dep_var STREQUAL "SDL2_INCLUDE_DIRS")
         # SDL consumers read the public headers straight from MetaHook's SDL
         # submodules; they exist at configure time, unlike the installed copies.
@@ -263,15 +217,6 @@ enable_testing()
 # ---------------------------------------------------------------------------
 set(_targets_metahook)
 set(_targets_plugins)
-set(_targets_pluginlibs)
-set(_targets_toolsrc)
-
-if((METAHOOKSV_BUILD_PLUGINS AND (METAHOOKSV_BUILD_PLUGIN_STEAMSCREENSHOTS OR METAHOOKSV_BUILD_PLUGIN_BETTERSPRAY))
-    OR (METAHOOKSV_BUILD_PLUGINLIBS AND METAHOOKSV_BUILD_PLUGINLIB_UTILHTTPCLIENT_STEAMAPI))
-    if(NOT METAHOOKSV_BUILD_PLUGINLIBS OR NOT METAHOOKSV_BUILD_PLUGINLIB_STEAMAPIBRIDGE)
-        message(FATAL_ERROR "Enabled SteamAPI consumers require METAHOOKSV_BUILD_PLUGINLIBS and METAHOOKSV_BUILD_PLUGINLIB_STEAMAPIBRIDGE.")
-    endif()
-endif()
 
 foreach(_def IN LISTS METAHOOKSV_COMPONENT_DEFS)
     string(REPLACE "|" ";" _fields "${_def}")
@@ -285,10 +230,6 @@ foreach(_def IN LISTS METAHOOKSV_COMPONENT_DEFS)
         set(_group_enabled ${METAHOOKSV_BUILD_METAHOOK})
     elseif(_group STREQUAL "plugins")
         set(_group_enabled ${METAHOOKSV_BUILD_PLUGINS})
-    elseif(_group STREQUAL "pluginlibs")
-        set(_group_enabled ${METAHOOKSV_BUILD_PLUGINLIBS})
-    elseif(_group STREQUAL "toolsrc")
-        set(_group_enabled ${METAHOOKSV_BUILD_TOOLSRC})
     else()
         set(_group_enabled ON)
     endif()
@@ -317,14 +258,6 @@ foreach(_def IN LISTS METAHOOKSV_COMPONENT_DEFS)
         set(_component_group_folder "MetaHookPlugins")
         set(_component_folder "MetaHookPlugins/${_name}")
         set(_component_recursive TRUE)
-    elseif(_group STREQUAL "pluginlibs")
-        set(_component_group_folder "MetaHookPluginLibs")
-        set(_component_folder "MetaHookPluginLibs/${_name}")
-        set(_component_recursive TRUE)
-    elseif(_group STREQUAL "toolsrc")
-        set(_component_group_folder "MetaHookTools")
-        set(_component_folder "MetaHookTools")
-        set(_component_recursive FALSE)
     else()
         set(_component_group_folder "-")
         set(_component_folder "-")
@@ -338,7 +271,7 @@ foreach(_def IN LISTS METAHOOKSV_COMPONENT_DEFS)
 
     # Plugin lists and runtime library lookups use the same names in both configs.
     # In particular, do not inherit Bullet's cached CMAKE_DEBUG_POSTFIX (_Debug).
-    if(_group STREQUAL "plugins" OR _group STREQUAL "pluginlibs")
+    if(_group STREQUAL "plugins")
         set_target_properties(${_name} PROPERTIES DEBUG_POSTFIX "")
     endif()
 
@@ -352,38 +285,19 @@ endforeach()
 # ---------------------------------------------------------------------------
 install(DIRECTORY assets/ DESTINATION .)
 
-foreach(_group_target IN ITEMS plugins pluginlibs tools)
-    add_custom_target(${_group_target})
-endforeach()
-if(_targets_plugins)
-    add_dependencies(plugins ${_targets_plugins})
-endif()
-if(_targets_pluginlibs)
-    add_dependencies(pluginlibs ${_targets_pluginlibs})
-endif()
-if(_targets_toolsrc)
-    add_dependencies(tools ${_targets_toolsrc})
-endif()
 add_custom_target(all-components)
-add_dependencies(all-components plugins pluginlibs tools ${_targets_metahook})
+add_dependencies(all-components ${_targets_metahook})
+if(_targets_plugins)
+    add_custom_target(plugins)
+    add_dependencies(plugins ${_targets_plugins})
+    add_dependencies(all-components plugins)
+endif()
 # MetaHook's blob companion is not a component primary target, so add it here.
 if(TARGET MetaHook_blob)
     add_dependencies(all-components MetaHook_blob)
 endif()
 
-# toolsrc/BSPLocalizationTools (.NET 10) and toolsrc/MetahookInstaller (.NET 10) are
-# .NET projects driven by their own solution files; they are intentionally not
-# aggregated here.
-if(METAHOOKSV_BUILD_TOOLSRC)
-    message(STATUS "Note: toolsrc/BSPLocalizationTools and toolsrc/MetahookInstaller are .NET "
-        "projects; build them via their own solution (dotnet build).")
-endif()
-
-if(METAHOOKSV_ENABLE_LAUNCH_GAME)
-    metahooksv_add_launch_game()
-endif()
-
 message(STATUS "MetaHookSv aggregator configured.")
-message(STATUS "  Components: metahook=${_targets_metahook} plugins=${_targets_plugins} pluginlibs=${_targets_pluginlibs} tools=${_targets_toolsrc}")
+message(STATUS "  Components: metahook=${_targets_metahook} plugins=${_targets_plugins}")
 message(STATUS "  Layout: ${METAHOOKSV_BUILD_ARCH}/${METAHOOKSV_BUILD_CONFIG}")
 message(STATUS "  Install prefix: ${CMAKE_INSTALL_PREFIX}")

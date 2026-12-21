@@ -28,7 +28,6 @@ There is no installer program in this project.
 
 | Engine | Works? |
 | --- | --- |
-| GoldSrc_blob (builds 3248–4554) | Yes |
 | GoldSrc_legacy (before build 6153) | Yes |
 | GoldSrc_new (build 8684 and newer) | Yes |
 | GoldSrc_HL25 (build 9884 and newer) | Yes |
@@ -72,7 +71,8 @@ Counter-Strike (`cstrike`), and other GoldSource mods.
 
 1. Copy `MetaHook.exe` into the game folder (for Half-Life, that is the
    `Half-Life` folder where `hl.exe` is).
-   * For a game with a "blob" engine: copy `MetaHook_blob.exe` instead.
+   * This project has no `MetaHook_blob.exe`. Games with a "blob" engine
+     need that file from the full MetaHookSv project instead.
 
 2. Copy the files from `install/x86/Release` into your **mod folder**
    (for example `gearbox`), and replace files when Windows asks:
@@ -83,9 +83,11 @@ Counter-Strike (`cstrike`), and other GoldSource mods.
    * Copy `platform/` into the game folder (next to `hl.exe`).
    * If your mod has its own folder in the install output (for example
      `gearbox/` or `echoes/`), copy that folder into the game folder too.
-   * If your game has a non-blob engine that uses SDL2, also copy
-     `SDL2.dll` and `SDL3.dll` into the game folder. This is needed for
-     typing in other languages (for example Chinese or Japanese).
+   * This build does not include `SDL2.dll` / `SDL3.dll`. Most GoldSource
+     games do not need them, and the project was tested without them.
+     If your game cannot type in other languages (for example Chinese
+     or Japanese), copy those two files in from the full MetaHookSv
+     release.
 
 3. In the mod's `metahook/configs/` folder, copy `plugins_goldsrc.lst`
    to `plugins.lst`, if no `plugins.lst` file is there yet.

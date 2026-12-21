@@ -292,11 +292,6 @@ if(_targets_plugins)
     add_dependencies(plugins ${_targets_plugins})
     add_dependencies(all-components plugins)
 endif()
-# MetaHook's blob companion is not a component primary target, so add it here.
-if(TARGET MetaHook_blob)
-    add_dependencies(all-components MetaHook_blob)
-endif()
-
 message(STATUS "MetaHookSv aggregator configured.")
 message(STATUS "  Components: metahook=${_targets_metahook} plugins=${_targets_plugins}")
 message(STATUS "  Layout: ${METAHOOKSV_BUILD_ARCH}/${METAHOOKSV_BUILD_CONFIG}")

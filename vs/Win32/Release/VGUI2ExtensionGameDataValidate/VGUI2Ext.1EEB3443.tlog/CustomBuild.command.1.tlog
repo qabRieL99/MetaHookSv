@@ -1,0 +1,10 @@
+^C:\USERS\MEHMET\DOCUMENTS\GITHUB\METAHOOKSV\BUILD\X86\RELEASE\CMAKEFILES\7D022737A967A770AD77227B042CC80C\VGUI2EXTENSIONGAMEDATAVALIDATE.RULE
+setlocal
+python C:\Users\Mehmet\Documents\GitHub\MetaHookSv\Plugins/VGUI2Extension/scripts/validate-gamedata.py C:\Users\Mehmet\Documents\GitHub\MetaHookSv\build/x86/Release/Plugins/VGUI2Extension/assets/svencoop/metahook/gamedata/vgui2extension --manifest C:\Users\Mehmet\Documents\GitHub\MetaHookSv\Plugins/VGUI2Extension/scripts/manifests/vgui2extension.json
+if %errorlevel% neq 0 goto :cmEnd
+:cmEnd
+endlocal & call :cmErrorLevel %errorlevel% & goto :cmDone
+:cmErrorLevel
+exit /b %1
+:cmDone
+if %errorlevel% neq 0 goto :VCEnd

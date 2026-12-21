@@ -7,6 +7,3 @@
 [submodule "MetaHook"]
 	path = MetaHook
 	url = https://github.com/MetaHookSv/MetaHook
-[submodule "thirdparty/FormatValidation"]
-	path = thirdparty/FormatValidation
-	url = https://github.com/MetaHookSv/FormatValidation.git

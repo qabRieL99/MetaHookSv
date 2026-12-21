@@ -1,0 +1,289 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{FB121E11-8A5C-3687-9BC6-A14AA7DABDB7}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>Win32</Platform>
+    <ProjectName>CaptionMod</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)build\x86\Release\Plugins\CaptionMod\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">CaptionMod.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">CaptionMod</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.dll</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)build\x86\Release\Plugins\CaptionMod\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">CaptionMod.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">CaptionMod</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.dll</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|Win32'"></LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenerateManifest>
+  </PropertyGroup>
+  <PropertyGroup />
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SolutionDir)Plugins\CaptionMod\src;$(SolutionDir)Plugins\CaptionMod\include\Interface;$(SolutionDir)Plugins\CaptionMod\include\Interface\VGUI;$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\Interface\VGUI;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\include\VGUI;$(SolutionDir)MetaHook\include\vgui_controls;$(SolutionDir)MetaHook\include\SourceSDK;$(SolutionDir)MetaHook\include\SourceSDK\tier0;$(SolutionDir)MetaHook\include\SourceSDK\tier1;$(SolutionDir)MetaHook\include\SourceSDK\vstdlib;$(SolutionDir)Plugins\CaptionMod\thirdparty\csv-parser;$(SolutionDir)MetaHook\include\SteamSDK;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <ConformanceMode>false</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4291;4311;4312;4819;4996</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;_DEBUG;_USRDLL;_MBCS;STEAM_API_NODLL;VGUI_USE_SURFACE2;VGUI_USE_SCHEME2;VGUI_USE_INPUT2;NO_MALLOC_OVERRIDE;NO_TIER0_MINIDUMP;NO_VCR;CMAKE_INTDIR="Debug";CaptionMod_EXPORTS</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;_USRDLL;_MBCS;STEAM_API_NODLL;VGUI_USE_SURFACE2;VGUI_USE_SCHEME2;VGUI_USE_INPUT2;NO_MALLOC_OVERRIDE;NO_TIER0_MINIDUMP;NO_VCR;CMAKE_INTDIR=\"Debug\";CaptionMod_EXPORTS</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Plugins\CaptionMod\src;$(SolutionDir)Plugins\CaptionMod\include\Interface;$(SolutionDir)Plugins\CaptionMod\include\Interface\VGUI;$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\Interface\VGUI;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\include\VGUI;$(SolutionDir)MetaHook\include\vgui_controls;$(SolutionDir)MetaHook\include\SourceSDK;$(SolutionDir)MetaHook\include\SourceSDK\tier0;$(SolutionDir)MetaHook\include\SourceSDK\tier1;$(SolutionDir)MetaHook\include\SourceSDK\vstdlib;$(SolutionDir)Plugins\CaptionMod\thirdparty\csv-parser;$(SolutionDir)MetaHook\include\SteamSDK;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>$(SolutionDir)Plugins\CaptionMod\src;$(SolutionDir)Plugins\CaptionMod\include\Interface;$(SolutionDir)Plugins\CaptionMod\include\Interface\VGUI;$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\Interface\VGUI;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\include\VGUI;$(SolutionDir)MetaHook\include\vgui_controls;$(SolutionDir)MetaHook\include\SourceSDK;$(SolutionDir)MetaHook\include\SourceSDK\tier0;$(SolutionDir)MetaHook\include\SourceSDK\tier1;$(SolutionDir)MetaHook\include\SourceSDK\vstdlib;$(SolutionDir)Plugins\CaptionMod\thirdparty\csv-parser;$(SolutionDir)MetaHook\include\SteamSDK;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:X86</AdditionalOptions>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>$(SolutionDir)build/x86/Release/Plugins/CaptionMod/Debug/CaptionMod.lib</ImportLibrary>
+      <ProgramDataBaseFile>$(SolutionDir)build/x86/Release/Plugins/CaptionMod/Debug/CaptionMod.pdb</ProgramDataBaseFile>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SolutionDir)Plugins\CaptionMod\src;$(SolutionDir)Plugins\CaptionMod\include\Interface;$(SolutionDir)Plugins\CaptionMod\include\Interface\VGUI;$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\Interface\VGUI;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\include\VGUI;$(SolutionDir)MetaHook\include\vgui_controls;$(SolutionDir)MetaHook\include\SourceSDK;$(SolutionDir)MetaHook\include\SourceSDK\tier0;$(SolutionDir)MetaHook\include\SourceSDK\tier1;$(SolutionDir)MetaHook\include\SourceSDK\vstdlib;$(SolutionDir)Plugins\CaptionMod\thirdparty\csv-parser;$(SolutionDir)MetaHook\include\SteamSDK;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ConformanceMode>false</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4291;4311;4312;4819;4996;4091</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_USRDLL;_MBCS;STEAM_API_NODLL;VGUI_USE_SURFACE2;VGUI_USE_SCHEME2;VGUI_USE_INPUT2;NO_MALLOC_OVERRIDE;NO_TIER0_MINIDUMP;NO_VCR;CMAKE_INTDIR="Release";CaptionMod_EXPORTS</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_USRDLL;_MBCS;STEAM_API_NODLL;VGUI_USE_SURFACE2;VGUI_USE_SCHEME2;VGUI_USE_INPUT2;NO_MALLOC_OVERRIDE;NO_TIER0_MINIDUMP;NO_VCR;CMAKE_INTDIR=\"Release\";CaptionMod_EXPORTS</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)Plugins\CaptionMod\src;$(SolutionDir)Plugins\CaptionMod\include\Interface;$(SolutionDir)Plugins\CaptionMod\include\Interface\VGUI;$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\Interface\VGUI;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\include\VGUI;$(SolutionDir)MetaHook\include\vgui_controls;$(SolutionDir)MetaHook\include\SourceSDK;$(SolutionDir)MetaHook\include\SourceSDK\tier0;$(SolutionDir)MetaHook\include\SourceSDK\tier1;$(SolutionDir)MetaHook\include\SourceSDK\vstdlib;$(SolutionDir)Plugins\CaptionMod\thirdparty\csv-parser;$(SolutionDir)MetaHook\include\SteamSDK;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>$(SolutionDir)Plugins\CaptionMod\src;$(SolutionDir)Plugins\CaptionMod\include\Interface;$(SolutionDir)Plugins\CaptionMod\include\Interface\VGUI;$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\Interface\VGUI;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\include\VGUI;$(SolutionDir)MetaHook\include\vgui_controls;$(SolutionDir)MetaHook\include\SourceSDK;$(SolutionDir)MetaHook\include\SourceSDK\tier0;$(SolutionDir)MetaHook\include\SourceSDK\tier1;$(SolutionDir)MetaHook\include\SourceSDK\vstdlib;$(SolutionDir)Plugins\CaptionMod\thirdparty\csv-parser;$(SolutionDir)MetaHook\include\SteamSDK;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:X86</AdditionalOptions>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>$(SolutionDir)build/x86/Release/Plugins/CaptionMod/Release/CaptionMod.lib</ImportLibrary>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ProgramDataBaseFile>$(SolutionDir)build/x86/Release/Plugins/CaptionMod/Release/CaptionMod.pdb</ProgramDataBaseFile>
+      <SubSystem>Windows</SubSystem>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(SolutionDir)MetaHook\include\HLSDK\common\interface.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\HLSDK\common\parsemsg.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\Bitmap.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\Border.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\filesystem.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\filesystem_helpers.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\mathlib\3dnow.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\mathlib\mathlib_base.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\mathlib\sse.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier0\assert_dialog.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier0\cpu.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier0\dbg.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier0\fasttimer.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier0\mem.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier0\memdbg.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier0\memstd.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier0\mem_helpers.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier0\minidump.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier0\platform.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier0\threadtools.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier1\characterset.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier1\generichash.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier1\KeyValues.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier1\mempool.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier1\memstack.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier1\stringpool.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier1\strtools.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier1\utlbuffer.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier1\utlstring.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\tier1\utlsymbol.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\vstdlib\KeyValuesSystem.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\SourceSDK\vstdlib\random.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\AnimatingImagePanel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\AnimationController.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\BitmapImagePanel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\BuildFactoryHelper.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\BuildGroup.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\BuildModeDialog.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\Button.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\CheckButton.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\CheckButtonList.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ComboBox.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\consoledialog.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ControllerMap.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\Controls.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\CvarSlider.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\CvarTextEntry.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\CvarToggleCheckButton.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\Divider.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\EditablePanel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ExpandButton.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\FocusNavGroup.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\Frame.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\GraphPanel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\Image.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ImageList.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ImagePanel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\InputDialog.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\KeyRepeat.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\Label.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ListPanel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\MemoryBitmap.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\Menu.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\MenuBar.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\MenuButton.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\MenuItem.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\MessageBox.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\MessageDialog.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\Panel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\PanelListPanel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ProgressBar.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ProgressBox.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\PropertyDialog.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\PropertyPage.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\PropertySheet.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\QueryBox.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\RadioButton.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\RichText.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\RotatingProgressBar.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\savedocumentquery.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ScrollableEditablePanel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ScrollBar.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ScrollBarSlider.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\SectionedListPanel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\Slider.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\Splitter.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\subrectimage.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\TextEntry.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\TextImage.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ToggleButton.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\Tooltip.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\TreeView.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\TreeViewListControl.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\URLLabel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\vgui_controls.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\WizardSubPanel.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ToolWindow.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\vgui_controls\ListViewPanel.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\BaseUI.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\chatdialog.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\ClientVGUI.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\cstrikechatdialog.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\exportfuncs.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\GameUI.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\message.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\MurmurHash2.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\plugins.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\privatefuncs.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\SubtitlePanel.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\util.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\VGUI2ExtensionImport.cpp" />
+    <ClCompile Include="$(SolutionDir)Plugins\CaptionMod\src\Viewport.cpp" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    
+    <ProjectReference Include="CaptionModGameDataValidate.vcxproj">
+      <Project>{56BC78BD-C64D-33F3-A0E8-656998FEA20F}</Project>
+      <Name>CaptionModGameDataValidate</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

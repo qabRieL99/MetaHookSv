@@ -38,30 +38,35 @@ You need these free programs on your computer:
 
 1. [Visual Studio 2022](https://visualstudio.microsoft.com/) (with the
    "Desktop development with C++" part selected)
-2. [CMake](https://cmake.org/download/)
-3. [Git for Windows](https://gitforwindows.org/)
-4. [Python 3](https://www.python.org/downloads/) — used to download the
+2. [Git for Windows](https://gitforwindows.org/)
+3. [Python 3](https://www.python.org/downloads/) — used to download the
    small game-data files while building
 
-Then open PowerShell and run:
+There is no CMake in this project. The Visual Studio solution file
+(`MetaHookSv.sln`) and the project files in the `vs/` folder do everything.
+
+Steps:
+
+1. Get the project. In PowerShell:
 
 ```powershell
 git clone --recursive https://github.com/MetaHookSv/MetaHookSv
 cd MetaHookSv
-cmake -S . -B build/x86/Release -G "Visual Studio 17 2022" -A Win32
-cmake --build build/x86/Release --config Release
-cmake --install build/x86/Release --config Release
+```
+
+2. Open `MetaHookSv.sln` in Visual Studio (double-click it in Explorer).
+3. At the top of Visual Studio, make sure it says **Release** and **x86**.
+4. Build: menu **Build → Build Solution**.
+5. Collect the files. In PowerShell, in the project folder, run:
+
+```powershell
+.\install-output.ps1
 ```
 
 The finished files are in `install/x86/Release`.
 
-> **Please note:** use the CMake that comes with Visual Studio, not the
-> newest CMake from the internet. The newest CMake (version 4) stops with
-> an error in one old part of the project. Visual Studio's CMake lives at
-> `C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\CommonExtensions\Microsoft\CMake\CMake\bin\cmake.exe`
-> (this project was test-built with it, with no errors).
-
-For a test (debug) build, use `build/x86/Debug` and `--config Debug` instead.
+For a test (debug) build, choose **Debug** at the top of Visual Studio,
+build again, then run `.\install-output.ps1 -Configuration Debug`.
 
 ## Install by hand (GoldSource games)
 

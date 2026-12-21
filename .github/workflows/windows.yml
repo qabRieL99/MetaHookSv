@@ -31,28 +31,22 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Configure CMake
-        run: |
-          cmake -S . -B build -G "Visual Studio 17 2022" -A Win32 `
-            "-DCMAKE_INSTALL_PREFIX=${{ github.workspace }}/install/output" `
-            -DMETAHOOKSV_INIT_SUBMODULES=OFF
-          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
-
       - name: Build Release
         run: |
-          cmake --build build --config Release --parallel 2
+          $msbuild = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -requires Microsoft.Component.MSBuild -find 'MSBuild\**\Bin\MSBuild.exe' | Select-Object -First 1
+          & $msbuild MetaHookSv.sln /m /p:Configuration=Release /p:Platform=Win32
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
-      - name: Install CMake output
+      - name: Install output
         run: |
-          cmake --install build --config Release
+          .\install-output.ps1
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload install output
         uses: actions/upload-artifact@v7
         with:
           name: captionmod-windows-x86
-          path: ${{ github.workspace }}/install/output
+          path: ${{ github.workspace }}/install/x86/Release
           if-no-files-found: error
           retention-days: 14
           compression-level: 0

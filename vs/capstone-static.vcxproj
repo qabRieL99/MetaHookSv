@@ -1,0 +1,195 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{1C47BC0E-7905-3D6A-869A-6E5578E0A925}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>Win32</Platform>
+    <ProjectName>capstone-static</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)build\x86\Release\MetaHook\thirdparty\capstone_fork\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">capstone-static.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">capstone</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.lib</TargetExt>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)build\x86\Release\MetaHook\thirdparty\capstone_fork\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">capstone-static.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">capstone</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.lib</TargetExt>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;CAPSTONE_X86_SUPPORT;CAPSTONE_USE_SYS_DYN_MEM;CAPSTONE_HAS_X86;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;CAPSTONE_X86_SUPPORT;CAPSTONE_USE_SYS_DYN_MEM;CAPSTONE_HAS_X86;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:X86</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <MinimalRebuild></MinimalRebuild>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CAPSTONE_X86_SUPPORT;CAPSTONE_USE_SYS_DYN_MEM;CAPSTONE_HAS_X86;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <DebugInformationFormat>
+      </DebugInformationFormat>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;CAPSTONE_X86_SUPPORT;CAPSTONE_USE_SYS_DYN_MEM;CAPSTONE_HAS_X86;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Lib>
+      <AdditionalOptions>%(AdditionalOptions) /machine:X86</AdditionalOptions>
+    </Lib>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\cs.c" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\MCInst.c" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\MCInstrDesc.c" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\MCRegisterInfo.c" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\SStream.c" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\utils.c" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86Disassembler.c" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86DisassemblerDecoder.c" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86IntelInstPrinter.c" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86Mapping.c" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86Module.c" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86ATTInstPrinter.c" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\arm64.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\arm.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\capstone.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\evm.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\mips.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\ppc.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\x86.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\sparc.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\systemz.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\xcore.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\m68k.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\tms320c64x.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\m680x.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\mos65xx.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\include\capstone\platform.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\cs_priv.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\LEB128.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\MathExtras.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\MCDisassembler.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\MCFixedLenDisassembler.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\MCInst.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\MCInstrDesc.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\MCRegisterInfo.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\SStream.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\utils.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86BaseInfo.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86Disassembler.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86DisassemblerDecoder.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86DisassemblerDecoderCommon.h" />
+    <None Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86GenAsmWriter.inc">
+    </None>
+    <None Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86GenAsmWriter1.inc">
+    </None>
+    <None Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86GenAsmWriter1_reduce.inc">
+    </None>
+    <None Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86GenAsmWriter_reduce.inc">
+    </None>
+    <None Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86GenDisassemblerTables.inc">
+    </None>
+    <None Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86GenDisassemblerTables_reduce.inc">
+    </None>
+    <None Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86GenInstrInfo.inc">
+    </None>
+    <None Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86GenInstrInfo_reduce.inc">
+    </None>
+    <None Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86GenRegisterInfo.inc">
+    </None>
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86InstPrinter.h" />
+    <ClInclude Include="$(SolutionDir)MetaHook\thirdparty\capstone_fork\arch\X86\X86Mapping.h" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>

@@ -1,0 +1,117 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MemoryModulePP", "MemoryModulePP", "{26A8EE59-4007-32CA-B9D3-987BB87C7538}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MetaHookCore", "MetaHookCore", "{FDB957E7-7D3A-3582-B44C-CE2C050BD62E}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "MetaHookPlugins", "MetaHookPlugins", "{5DE3B3D9-4589-36FA-ABE9-BE2A016A99B3}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "capstone", "capstone", "{8D47E7D1-3AC1-3A29-B235-172AD13F12A8}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CaptionMod", "vs\CaptionMod.vcxproj", "{FB121E11-8A5C-3687-9BC6-A14AA7DABDB7}"
+	ProjectSection(ProjectDependencies) = postProject
+		{56BC78BD-C64D-33F3-A0E8-656998FEA20F} = {56BC78BD-C64D-33F3-A0E8-656998FEA20F}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CaptionModGameData", "vs\CaptionModGameData.vcxproj", "{D2A22C6F-3593-3804-90A7-80E607E74F13}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "CaptionModGameDataValidate", "vs\CaptionModGameDataValidate.vcxproj", "{56BC78BD-C64D-33F3-A0E8-656998FEA20F}"
+	ProjectSection(ProjectDependencies) = postProject
+		{D2A22C6F-3593-3804-90A7-80E607E74F13} = {D2A22C6F-3593-3804-90A7-80E607E74F13}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MemoryModule", "vs\MemoryModule.vcxproj", "{C5EC6B57-F5F6-3840-B0E2-6F6F76F1D89A}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MetaHook", "vs\MetaHook.vcxproj", "{98F25284-A375-3A41-926C-E2E8A255E04E}"
+	ProjectSection(ProjectDependencies) = postProject
+		{C5EC6B57-F5F6-3840-B0E2-6F6F76F1D89A} = {C5EC6B57-F5F6-3840-B0E2-6F6F76F1D89A}
+		{9BD63A61-9085-3FD6-9EB1-16F2872E8B30} = {9BD63A61-9085-3FD6-9EB1-16F2872E8B30}
+		{1C47BC0E-7905-3D6A-869A-6E5578E0A925} = {1C47BC0E-7905-3D6A-869A-6E5578E0A925}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "MetaHookGameData", "vs\MetaHookGameData.vcxproj", "{9BD63A61-9085-3FD6-9EB1-16F2872E8B30}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VGUI2Extension", "vs\VGUI2Extension.vcxproj", "{83A88BED-670F-35DE-83E4-FEC0350A1444}"
+	ProjectSection(ProjectDependencies) = postProject
+		{1EEB3443-04D8-36B6-86B3-FAF1B92716FA} = {1EEB3443-04D8-36B6-86B3-FAF1B92716FA}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VGUI2ExtensionGameData", "vs\VGUI2ExtensionGameData.vcxproj", "{32C7CFD1-75BB-3166-934F-B81CD690EB58}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "VGUI2ExtensionGameDataValidate", "vs\VGUI2ExtensionGameDataValidate.vcxproj", "{1EEB3443-04D8-36B6-86B3-FAF1B92716FA}"
+	ProjectSection(ProjectDependencies) = postProject
+		{32C7CFD1-75BB-3166-934F-B81CD690EB58} = {32C7CFD1-75BB-3166-934F-B81CD690EB58}
+	EndProjectSection
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "capstone-static", "vs\capstone-static.vcxproj", "{1C47BC0E-7905-3D6A-869A-6E5578E0A925}"
+	ProjectSection(ProjectDependencies) = postProject
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Win32 = Debug|Win32
+		Release|Win32 = Release|Win32
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{FB121E11-8A5C-3687-9BC6-A14AA7DABDB7}.Debug|Win32.ActiveCfg = Debug|Win32
+		{FB121E11-8A5C-3687-9BC6-A14AA7DABDB7}.Debug|Win32.Build.0 = Debug|Win32
+		{FB121E11-8A5C-3687-9BC6-A14AA7DABDB7}.Release|Win32.ActiveCfg = Release|Win32
+		{FB121E11-8A5C-3687-9BC6-A14AA7DABDB7}.Release|Win32.Build.0 = Release|Win32
+		{D2A22C6F-3593-3804-90A7-80E607E74F13}.Debug|Win32.ActiveCfg = Debug|Win32
+		{D2A22C6F-3593-3804-90A7-80E607E74F13}.Debug|Win32.Build.0 = Debug|Win32
+		{D2A22C6F-3593-3804-90A7-80E607E74F13}.Release|Win32.ActiveCfg = Release|Win32
+		{D2A22C6F-3593-3804-90A7-80E607E74F13}.Release|Win32.Build.0 = Release|Win32
+		{56BC78BD-C64D-33F3-A0E8-656998FEA20F}.Debug|Win32.ActiveCfg = Debug|Win32
+		{56BC78BD-C64D-33F3-A0E8-656998FEA20F}.Debug|Win32.Build.0 = Debug|Win32
+		{56BC78BD-C64D-33F3-A0E8-656998FEA20F}.Release|Win32.ActiveCfg = Release|Win32
+		{56BC78BD-C64D-33F3-A0E8-656998FEA20F}.Release|Win32.Build.0 = Release|Win32
+		{C5EC6B57-F5F6-3840-B0E2-6F6F76F1D89A}.Debug|Win32.ActiveCfg = Debug|Win32
+		{C5EC6B57-F5F6-3840-B0E2-6F6F76F1D89A}.Debug|Win32.Build.0 = Debug|Win32
+		{C5EC6B57-F5F6-3840-B0E2-6F6F76F1D89A}.Release|Win32.ActiveCfg = Release|Win32
+		{C5EC6B57-F5F6-3840-B0E2-6F6F76F1D89A}.Release|Win32.Build.0 = Release|Win32
+		{98F25284-A375-3A41-926C-E2E8A255E04E}.Debug|Win32.ActiveCfg = Debug|Win32
+		{98F25284-A375-3A41-926C-E2E8A255E04E}.Debug|Win32.Build.0 = Debug|Win32
+		{98F25284-A375-3A41-926C-E2E8A255E04E}.Release|Win32.ActiveCfg = Release|Win32
+		{98F25284-A375-3A41-926C-E2E8A255E04E}.Release|Win32.Build.0 = Release|Win32
+		{9BD63A61-9085-3FD6-9EB1-16F2872E8B30}.Debug|Win32.ActiveCfg = Debug|Win32
+		{9BD63A61-9085-3FD6-9EB1-16F2872E8B30}.Debug|Win32.Build.0 = Debug|Win32
+		{9BD63A61-9085-3FD6-9EB1-16F2872E8B30}.Release|Win32.ActiveCfg = Release|Win32
+		{9BD63A61-9085-3FD6-9EB1-16F2872E8B30}.Release|Win32.Build.0 = Release|Win32
+		{83A88BED-670F-35DE-83E4-FEC0350A1444}.Debug|Win32.ActiveCfg = Debug|Win32
+		{83A88BED-670F-35DE-83E4-FEC0350A1444}.Debug|Win32.Build.0 = Debug|Win32
+		{83A88BED-670F-35DE-83E4-FEC0350A1444}.Release|Win32.ActiveCfg = Release|Win32
+		{83A88BED-670F-35DE-83E4-FEC0350A1444}.Release|Win32.Build.0 = Release|Win32
+		{32C7CFD1-75BB-3166-934F-B81CD690EB58}.Debug|Win32.ActiveCfg = Debug|Win32
+		{32C7CFD1-75BB-3166-934F-B81CD690EB58}.Debug|Win32.Build.0 = Debug|Win32
+		{32C7CFD1-75BB-3166-934F-B81CD690EB58}.Release|Win32.ActiveCfg = Release|Win32
+		{32C7CFD1-75BB-3166-934F-B81CD690EB58}.Release|Win32.Build.0 = Release|Win32
+		{1EEB3443-04D8-36B6-86B3-FAF1B92716FA}.Debug|Win32.ActiveCfg = Debug|Win32
+		{1EEB3443-04D8-36B6-86B3-FAF1B92716FA}.Debug|Win32.Build.0 = Debug|Win32
+		{1EEB3443-04D8-36B6-86B3-FAF1B92716FA}.Release|Win32.ActiveCfg = Release|Win32
+		{1EEB3443-04D8-36B6-86B3-FAF1B92716FA}.Release|Win32.Build.0 = Release|Win32
+		{1C47BC0E-7905-3D6A-869A-6E5578E0A925}.Debug|Win32.ActiveCfg = Debug|Win32
+		{1C47BC0E-7905-3D6A-869A-6E5578E0A925}.Debug|Win32.Build.0 = Debug|Win32
+		{1C47BC0E-7905-3D6A-869A-6E5578E0A925}.Release|Win32.ActiveCfg = Release|Win32
+		{1C47BC0E-7905-3D6A-869A-6E5578E0A925}.Release|Win32.Build.0 = Release|Win32
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{C5EC6B57-F5F6-3840-B0E2-6F6F76F1D89A} = {26A8EE59-4007-32CA-B9D3-987BB87C7538}
+		{98F25284-A375-3A41-926C-E2E8A255E04E} = {FDB957E7-7D3A-3582-B44C-CE2C050BD62E}
+		{9BD63A61-9085-3FD6-9EB1-16F2872E8B30} = {FDB957E7-7D3A-3582-B44C-CE2C050BD62E}
+		{1C47BC0E-7905-3D6A-869A-6E5578E0A925} = {8D47E7D1-3AC1-3A29-B235-172AD13F12A8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {07D4EC9F-1601-335A-AF13-1F0FC29A664B}
+	EndGlobalSection
+	GlobalSection(ExtensibilityAddIns) = postSolution
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <ProjectOutputs>
+    <ProjectOutput>
+      <FullPath>C:\Users\Mehmet\Documents\GitHub\MetaHookSv\Release\VGUI2ExtensionGameData</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Mehmet\Documents\GitHub\MetaHookSv\Release\VGUI2ExtensionGameDataValidate</FullPath>
+    </ProjectOutput>
+    <ProjectOutput>
+      <FullPath>C:\Users\Mehmet\Documents\GitHub\MetaHookSv\build\x86\Release\Plugins\VGUI2Extension\Release\VGUI2Extension.dll</FullPath>
+    </ProjectOutput>
+  </ProjectOutputs>
+  <ContentFiles />
+  <SatelliteDlls />
+  <NonRecipeFileRefs />
+</Project>

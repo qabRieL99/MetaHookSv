@@ -1,0 +1,210 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" ToolsVersion="17.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <PreferredToolArchitecture>x64</PreferredToolArchitecture>
+  </PropertyGroup>
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <ProjectGuid>{98F25284-A375-3A41-926C-E2E8A255E04E}</ProjectGuid>
+    <Keyword>Win32Proj</Keyword>
+    <WindowsTargetPlatformVersion>10.0.26100.0</WindowsTargetPlatformVersion>
+    <Platform>Win32</Platform>
+    <ProjectName>MetaHook</ProjectName>
+    <VCProjectUpgraderObjectName>NoUpgrade</VCProjectUpgraderObjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>Application</ConfigurationType>
+    <CharacterSet>MultiByte</CharacterSet>
+    <PlatformToolset>v143</PlatformToolset>
+    <WholeProgramOptimization>true</WholeProgramOptimization>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings">
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup>
+    <_ProjectFileVersion>10.0.20506.1</_ProjectFileVersion>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">$(SolutionDir)build\x86\Release\Debug\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">MetaHook.dir\Debug\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">MetaHook</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">false</LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">true</GenerateManifest>
+    <OutDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">$(SolutionDir)build\x86\Release\Release\</OutDir>
+    <IntDir Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">MetaHook.dir\Release\</IntDir>
+    <TargetName Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">MetaHook</TargetName>
+    <TargetExt Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">.exe</TargetExt>
+    <LinkIncremental Condition="'$(Configuration)|$(Platform)'=='Release|Win32'"></LinkIncremental>
+    <GenerateManifest Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">true</GenerateManifest>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\thirdparty\Detours_fork\src;$(SolutionDir)MetaHook\thirdparty\rapidjson\include;$(SolutionDir)MetaHook\thirdparty\Chocobo1Hash\src;$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;$(SolutionDir)MetaHook\thirdparty\MemoryModulePP\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
+      <BufferSecurityCheck>true</BufferSecurityCheck>
+      <ConformanceMode>false</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4005;4091;4311;4312;4819;4996</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>Disabled</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>Disabled</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreadedDebug</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;_MBCS;_DEBUG;CMAKE_INTDIR="Debug"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_DEBUG;_WINDOWS;_MBCS;CMAKE_INTDIR=\"Debug\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\thirdparty\Detours_fork\src;$(SolutionDir)MetaHook\thirdparty\rapidjson\include;$(SolutionDir)MetaHook\thirdparty\Chocobo1Hash\src;$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;$(SolutionDir)MetaHook\thirdparty\MemoryModulePP\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\thirdparty\Detours_fork\src;$(SolutionDir)MetaHook\thirdparty\rapidjson\include;$(SolutionDir)MetaHook\thirdparty\Chocobo1Hash\src;$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;$(SolutionDir)MetaHook\thirdparty\MemoryModulePP\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>$(SolutionDir)build\x86\Release\MetaHook\thirdparty\capstone_fork\Debug\capstone.lib;$(SolutionDir)build\x86\Release\MetaHook\thirdparty\MemoryModulePP\Debug\MemoryModule.lib;ntdll.lib;ws2_32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:X86 /MANIFEST:EMBED /MANIFESTINPUT:$(SolutionDir)MetaHook/src/MetaHook.manifest</AdditionalOptions>
+      <BaseAddress>0x1400000</BaseAddress>
+      <EnableUAC>true</EnableUAC>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImageHasSafeExceptionHandlers>false</ImageHasSafeExceptionHandlers>
+      <ImportLibrary>$(SolutionDir)build/x86/Release/MetaHook/Debug/MetaHook.lib</ImportLibrary>
+      <LargeAddressAware>true</LargeAddressAware>
+      <ProgramDataBaseFile>$(SolutionDir)build/x86/Release/Debug/MetaHook.pdb</ProgramDataBaseFile>
+      <SubSystem>Windows</SubSystem>
+      <UACExecutionLevel>AsInvoker</UACExecutionLevel>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\thirdparty\Detours_fork\src;$(SolutionDir)MetaHook\thirdparty\rapidjson\include;$(SolutionDir)MetaHook\thirdparty\Chocobo1Hash\src;$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;$(SolutionDir)MetaHook\thirdparty\MemoryModulePP\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AssemblerListingLocation>$(IntDir)</AssemblerListingLocation>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <BufferSecurityCheck>false</BufferSecurityCheck>
+      <ConformanceMode>false</ConformanceMode>
+      <DebugInformationFormat>ProgramDatabase</DebugInformationFormat>
+      <DisableSpecificWarnings>4005;4091;4311;4312;4819;4996</DisableSpecificWarnings>
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <InlineFunctionExpansion>AnySuitable</InlineFunctionExpansion>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <MinimalRebuild></MinimalRebuild>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <Optimization>MaxSpeed</Optimization>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+      <SupportJustMyCode></SupportJustMyCode>
+      <UseFullPaths>false</UseFullPaths>
+      <WarningLevel>Level3</WarningLevel>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_MBCS;CMAKE_INTDIR="Release"</PreprocessorDefinitions>
+      <ObjectFileName>$(IntDir)</ObjectFileName>
+      <ScanSourceForModuleDependencies>false</ScanSourceForModuleDependencies>
+    </ClCompile>
+    <ResourceCompile>
+      <PreprocessorDefinitions>%(PreprocessorDefinitions);WIN32;_WINDOWS;NDEBUG;_MBCS;CMAKE_INTDIR=\"Release\"</PreprocessorDefinitions>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\thirdparty\Detours_fork\src;$(SolutionDir)MetaHook\thirdparty\rapidjson\include;$(SolutionDir)MetaHook\thirdparty\Chocobo1Hash\src;$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;$(SolutionDir)MetaHook\thirdparty\MemoryModulePP\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ResourceCompile>
+    <Midl>
+      <AdditionalIncludeDirectories>$(SolutionDir)MetaHook\include;$(SolutionDir)MetaHook\include\Interface;$(SolutionDir)MetaHook\include\HLSDK\common;$(SolutionDir)MetaHook\include\HLSDK\cl_dll;$(SolutionDir)MetaHook\include\HLSDK\engine;$(SolutionDir)MetaHook\include\HLSDK\pm_shared;$(SolutionDir)MetaHook\include\HLSDK\public;$(SolutionDir)MetaHook\thirdparty\Detours_fork\src;$(SolutionDir)MetaHook\thirdparty\rapidjson\include;$(SolutionDir)MetaHook\thirdparty\Chocobo1Hash\src;$(SolutionDir)MetaHook\thirdparty\capstone_fork\include;$(SolutionDir)MetaHook\thirdparty\MemoryModulePP\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <OutputDirectory>$(ProjectDir)/$(IntDir)</OutputDirectory>
+      <HeaderFileName>%(Filename).h</HeaderFileName>
+      <TypeLibraryName>%(Filename).tlb</TypeLibraryName>
+      <InterfaceIdentifierFileName>%(Filename)_i.c</InterfaceIdentifierFileName>
+      <ProxyFileName>%(Filename)_p.c</ProxyFileName>
+    </Midl>
+    <Link>
+      <AdditionalDependencies>$(SolutionDir)build\x86\Release\MetaHook\thirdparty\capstone_fork\Release\capstone.lib;$(SolutionDir)build\x86\Release\MetaHook\thirdparty\MemoryModulePP\Release\MemoryModule.lib;ntdll.lib;ws2_32.lib;kernel32.lib;user32.lib;gdi32.lib;winspool.lib;shell32.lib;ole32.lib;oleaut32.lib;uuid.lib;comdlg32.lib;advapi32.lib</AdditionalDependencies>
+      <AdditionalLibraryDirectories>%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalOptions>%(AdditionalOptions) /machine:X86 /MANIFEST:EMBED /MANIFESTINPUT:$(SolutionDir)MetaHook/src/MetaHook.manifest</AdditionalOptions>
+      <BaseAddress>0x1400000</BaseAddress>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <EnableUAC>true</EnableUAC>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <IgnoreSpecificDefaultLibraries>%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
+      <ImportLibrary>$(SolutionDir)build/x86/Release/MetaHook/Release/MetaHook.lib</ImportLibrary>
+      <LargeAddressAware>true</LargeAddressAware>
+      <OptimizeReferences>true</OptimizeReferences>
+      <ProgramDataBaseFile>$(SolutionDir)build/x86/Release/Release/MetaHook.pdb</ProgramDataBaseFile>
+      <SubSystem>Windows</SubSystem>
+      <UACExecutionLevel>AsInvoker</UACExecutionLevel>
+    </Link>
+    <ProjectReference>
+      <LinkLibraryDependencies>false</LinkLibraryDependencies>
+    </ProjectReference>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="$(SolutionDir)MetaHook\src\commandline.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\src\FatalError.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\src\GameData.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\src\LoadDllNotification.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\src\launcher.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\src\LoadBlob.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\src\metahook.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\src\registry.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\src\sys_launcher.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\src\Z.cpp" />
+    <ResourceCompile Include="$(SolutionDir)MetaHook\src\Launcher.rc" />
+    <ClCompile Include="$(SolutionDir)MetaHook\include\HLSDK\common\interface.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\Detours_fork\src\detours.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\Detours_fork\src\disasm.cpp" />
+    <ClCompile Include="$(SolutionDir)MetaHook\thirdparty\Detours_fork\src\modules.cpp" />
+  </ItemGroup>
+  <ItemGroup />
+  <ItemGroup>
+    
+    <ProjectReference Include="MemoryModule.vcxproj">
+      <Project>{C5EC6B57-F5F6-3840-B0E2-6F6F76F1D89A}</Project>
+      <Name>MemoryModule</Name>
+    </ProjectReference>
+    <ProjectReference Include="MetaHookGameData.vcxproj">
+      <Project>{9BD63A61-9085-3FD6-9EB1-16F2872E8B30}</Project>
+      <Name>MetaHookGameData</Name>
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <CopyToOutputDirectory>Never</CopyToOutputDirectory>
+    </ProjectReference>
+    <ProjectReference Include="capstone-static.vcxproj">
+      <Project>{1C47BC0E-7905-3D6A-869A-6E5578E0A925}</Project>
+      <Name>capstone-static</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+  </ImportGroup>
+</Project>
